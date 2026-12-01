@@ -97,6 +97,7 @@ artifacts/thresholds/*
 # Makale figürleri: küçük (~1 MB) ve yayın teslim edilebiliri → TAKİP EDİLİR
 !artifacts/figures/
 !artifacts/figures/*.png
+artifacts/figures/hoca_semalar/
 
 # V6 raporları (hafif JSON, ~40 KB) → TAKİP EDİLİR; checkpoint'ler (~11 MB) edilmez
 !artifacts/v6_two_stage/

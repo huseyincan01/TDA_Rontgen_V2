@@ -151,6 +151,14 @@ data/, dataset_node21/      Data directories (excluded from version control)
 4. **Deployment container difference:** While the scientific pipeline uses the pure 1,600-D TDA vector, the full-data container (`submission_fulldata`) packages the 1,604-D Stage-2 bundle containing 4 spatial columns (test AUC `0.9687` vs. `0.9661`, `rank_metric` `0.9045` vs. `0.9047`).
 5. **External calibration requirement:** The site-calibration column in the external validation table reflects a deployment scenario where labeled examples from the target hospital are available, and should be interpreted separately from zero-shot results.
 
+### Planned Improvements (Roadmap)
+
+* **Out-of-Fold (OOF) Stage-1 proposals:** Generate Stage-2 training proposals via $K$-fold OOF Stage-1 models so Stage-2 learns strictly from unseen-patient proposal distributions (*eliminating in-sample proposal bias*).
+* **Matched-proposal feature attribution:** Benchmark `TDA-HGB` against classical radiomics/texture features (`GLCM`, `HOG`, `LoG`, intensity statistics) on the exact same frozen Stage-1 proposals to isolate the topological gain.
+* **Domain-shift & 8-bit JPEG resilience:** Introduce uncertainty-gated late fusion (and 8-bit-robust filtrations) so lossy external sites (`V6.9x` VinDr-CXR) do not degrade Stage-1 ranking when topological signal quality drops.
+* **Spatially-aware TDA & box refinement:** Explore center-weighted / multiparameter filtrations (mitigating 1-parameter PH spatial blindness) and lightweight box refinement to strengthen strict operating-point sensitivity (`S@0.25`).
+* **Inference gating & probability calibration:** Add Stage-1 early-exit gating to skip CPU PH on clear negatives, and report calibrated probabilities (`ECE` / `Brier score`).
+
 ---
 
 ## Related Documents
@@ -309,6 +317,14 @@ data/, dataset_node21/      Veri dizinleri (sürüm kontrolü dışı)
 3. **Test kümesi kullanımı:** NODE21 iç test bölmesi geliştirme döngüsü boyunca birden fazla kez değerlendirilmiştir; tek seferlik "dokunulmamış" testten ziyade yeniden kullanılan iç değerlendirme bölmesi olarak okunmalıdır.
 4. **Dağıtım konteyneri farkı:** Bilimsel hat saf 1.600 TDA vektörünü kullanırken, tam-veriyle paketlenmiş konteyner (`submission_fulldata`) 4 uzamsal sütun içeren 1.604 boyutlu 2. aşama paketini kullanır (testte AUC `0,9687` vs `0,9661`, `rank_metric` `0,9045` vs `0,9047`).
 5. **Harici kalibrasyon koşulu:** Dış doğrulama tablosundaki kalibrasyon sütunu hedef hastaneden etiketli örnek temin edilebildiği senaryoyu yansıtır; sıfır-eğitim sütunundan ayrı değerlendirilmelidir.
+
+### Planlanan İyileştirmeler (Yol Haritası)
+
+* **Out-of-Fold (OOF) 1. Aşama aday üretimi:** 2. aşama eğitim adaylarını $K$-katlı OOF 1. aşama modellerinden üreterek Aşama 1 → Aşama 2 arasındaki eğitim-test aday dağılımı kaymasını (*in-sample proposal bias*) tamamen ortadan kaldırmak.
+* **Eşleştirilmiş adaylarda özellik ayrıştırma ablasyonu:** Birebir aynı dondurulmuş 1. aşama adayları üzerinde `TDA-HGB` ile klasik radyomik/doku özelliklerini (`GLCM`, `HOG`, `LoG`, yoğunluk istatistikleri) kafa kafaya kıyaslayarak topolojik katkıyı doğrudan izole etmek.
+* **8-bit JPEG ve domain-shift dayanıklılığı:** Kayıplı dış merkezlerde (`V6.9x` VinDr-CXR) topolojik sinyal zayıfladığında 1. aşama sıralamasını bozmamak için güven-kapılı geç füzyon (*uncertainty-gated fusion*) ve 8-bit dayanıklı filtrasyonlar eklemek.
+* **Uzamsal duyarlı TDA ve kutu iyileştirme:** 1-parametreli yoğunluk kalıcı homolojisinin konum körlüğünü azaltan merkez-ağırlıklı / çok-parametreli filtrasyonlar ve sert çalışma eşiği (`S@0,25`) için hafif kutu düzeltme adımı geliştirmek.
+* **Erken eleme (*early-exit*) ve olasılık kalibrasyonu:** Bariz negatiflerde CPU PH hesabını atlayarak hasta başı çıkarım süresini düşürmek ve kalibre olasılık metriklerini (`ECE` / `Brier`) raporlamak.
 
 ---
 
