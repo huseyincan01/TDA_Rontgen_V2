@@ -1,0 +1,107 @@
+{
+  "experiment": "V6.9x-vindr-opencxr-energy-norm",
+  "model": "M5_foundation + stage2_foundation_tda_hgb_pure1600 (zero-shot, inductive, w=0.55)",
+  "n_images": 400,
+  "n_positive": 150,
+  "reference": "DIAGNijmegen/opencxr (Philipsen et al., IEEE TMI 2015)",
+  "arms": {
+    "A_baseline_p1p99": {
+      "stage1_only": {
+        "auc_top1": 0.6477,
+        "auc_nor": 0.6462,
+        "s025": 0.0993,
+        "s050": 0.1229,
+        "froc2": 0.1868,
+        "rank_metric": 0.5106
+      },
+      "stage2_tda_only": {
+        "auc_top1": 0.5046,
+        "auc_nor": 0.5183,
+        "s025": 0.0071,
+        "s050": 0.0189,
+        "froc2": 0.0402,
+        "rank_metric": 0.3802
+      },
+      "fusion_w055": {
+        "auc_top1": 0.6464,
+        "auc_nor": 0.637,
+        "s025": 0.0946,
+        "s050": 0.1111,
+        "froc2": 0.1773,
+        "rank_metric": 0.5084
+      },
+      "elapsed_s": 441.3
+    },
+    "B_opencxr_energy_only": {
+      "stage1_only": {
+        "auc_top1": 0.8072,
+        "auc_nor": 0.8062,
+        "s025": 0.0969,
+        "s050": 0.1182,
+        "froc2": 0.1915,
+        "rank_metric": 0.6296
+      },
+      "stage2_tda_only": {
+        "auc_top1": 0.5012,
+        "auc_nor": 0.4897,
+        "s025": 0.0071,
+        "s050": 0.0142,
+        "froc2": 0.0426,
+        "rank_metric": 0.3777
+      },
+      "fusion_w055": {
+        "auc_top1": 0.7906,
+        "auc_nor": 0.7556,
+        "s025": 0.0946,
+        "s050": 0.1253,
+        "froc2": 0.1726,
+        "rank_metric": 0.6166
+      },
+      "elapsed_s": 420.7
+    },
+    "C_opencxr_full_std_1024": {
+      "stage1_only": {
+        "auc_top1": 0.8411,
+        "auc_nor": 0.8276,
+        "s025": 0.1277,
+        "s050": 0.1442,
+        "froc2": 0.227,
+        "rank_metric": 0.6627
+      },
+      "stage2_tda_only": {
+        "auc_top1": 0.5458,
+        "auc_nor": 0.5595,
+        "s025": 0.0,
+        "s050": 0.0,
+        "froc2": 0.0118,
+        "rank_metric": 0.4093
+      },
+      "fusion_w055": {
+        "auc_top1": 0.7987,
+        "auc_nor": 0.793,
+        "s025": 0.1277,
+        "s050": 0.1418,
+        "froc2": 0.1962,
+        "rank_metric": 0.6309
+      },
+      "elapsed_s": 336.0
+    }
+  },
+  "delta_B_minus_A": {
+    "s1_auc_top1": 0.1595,
+    "tda_auc_top1": -0.0034,
+    "fus_auc_top1": 0.1442,
+    "fus_auc_nor": 0.1186,
+    "fus_s025": 0.0,
+    "fus_rank": 0.1082
+  },
+  "delta_C_minus_A": {
+    "s1_auc_top1": 0.1934,
+    "tda_auc_top1": 0.0412,
+    "fus_auc_top1": 0.1523,
+    "fus_auc_nor": 0.156,
+    "fus_s025": 0.0331,
+    "fus_rank": 0.1225
+  },
+  "total_elapsed_s": 1559.8
+}

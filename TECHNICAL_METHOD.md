@@ -263,6 +263,27 @@ flowchart TD
 → two-stage fusion `rank_metric` **0.9045** / AUC **0.9687** (1,604 version) · **0.9047** / `0.9661`
 and `S@0.5 = 0.7642` (**pure 1,600, V6.9m — deployed version**).
 
+> 📊 **Per-source & equal-weighted macro-average audit (`V6.9w`, pure 1,600):** Dissecting the
+> sealed `734`-patient test predictions across all 4 NODE21 sources without retraining confirms
+> that large-source dominance does not inflate results: the **4-source equal-weighted
+> macro-average** (`0.25` each) is **`rank_metric 0.9058`** (`+0.0240` over Stage 1 `0.8818`;
+> macro AUC `0.9400 → 0.9634`, macro `S@0.25 0.7074 → 0.7332`). TDA improves **every source**
+> (`chestxray14 +0.0260`, `padchest +0.0144`, `jsrt +0.0513`, `openi +0.0042`), with the largest
+> gain on backbone-unseen sources (`UNSEEN Δrank +0.0400` vs. `SEEN +0.0224`).
+>
+> 📈 **Statistical significance (`V6.9y` — DeLong & Paired Bootstrap, `B = 2,000`):** Comparing
+> Stage-1 only vs. Two-Stage Fusion (`pure 1,600`, `w = 0.55`):
+> - **NODE21 locked test (`734`):** DeLong Top-1 AUC `0.9446 → 0.9661` (`Δ = +0.0215`, 95% CI `[+0.0115, +0.0316]`, `z = 4.209`, **`p = 2.56 × 10⁻⁵`**); Noisy-OR `0.9593 → 0.9854` (`p = 1.39 × 10⁻⁷`); paired bootstrap `Δrank_metric` mean `+0.0229` (`[+0.0108, +0.0356]`, `2000/2000`, **`p < 0.0005`**); `ΔS@0.25` positive trend (`p = 0.205`, not individually significant).
+> - **242 Pure JSRT LOSO (`V6.9r`):** DeLong Top-1 AUC `0.8488 → 0.9197` (`Δ = +0.0709`, 95% CI `[+0.0466, +0.0952]`, `z = 5.719`, **`p = 1.07 × 10⁻⁸`**); Noisy-OR `0.8721 → 0.9652` (`p = 3.37 × 10⁻⁸`); paired bootstrap `Δrank_metric` mean `+0.0630` (`[+0.0411, +0.0871]`, `2000/2000`, **`p < 0.0005`**); `ΔS@0.25` positive trend (`93.7% > 0`, `p = 0.126`). All 4 primary tests remain significant after Holm–Bonferroni (`p ≤ 2.56 × 10⁻⁵`).
+>
+> 🔬 **External preprocessing & bit-depth boundary (`V6.9x` — VinDr-CXR `OpenCXR` A/B):** Applying
+> official `DIAGNijmegen/opencxr` Philipsen (2015) energy normalization + lung-bbox crop & `1024`
+> square pad to the 400 8-bit JPEG VinDr-CXR images **zero-shot (`N = 0`)** raised Stage-1 AUC
+> `0.6477 → 0.8411` (`+0.1934`) and fusion AUC `0.6464 → 0.7987` (`+0.1523`, `rank 0.5084 → 0.6309`).
+> However, on lossy 8-bit JPEG, Stage-2 cubical PH alone remained modest (`0.5458`), contrasting
+> sharply with lossless 12-bit `.mha` Pure JSRT (`0.9704`) and confirming cubical PH's sensitivity
+> to lossy compression.
+
 ---
 
 ## 6. External Generalization — Leaving One Source Completely Out (LOSO · V6.9r Pure JSRT)
@@ -584,6 +605,27 @@ flowchart TD
 **Kilitli test sonucu (sızıntısız, ayarsız):** yalnız 1. aşama rank_metric **0,8842** /
 AUC **0,9446** → iki aşamalı füzyon rank_metric **0,9045** / AUC **0,9687** (1.604 sürümü) ·
 **0,9047** / 0,9661 ve S@0,5 0,7642 (**saf 1.600, V6.9m — dağıtılan sürüm)**.
+
+> 📊 **Kaynak-bazlı ve 4-kaynak eşit ağırlıklı denetim (`V6.9w`, saf 1.600):** Mühürlü `734`
+> hastalı test tahminleri yeniden eğitim yapılmadan 4 NODE21 kaynağına ayrıştırıldığında,
+> **4 kaynak eşit ağırlıklı (`0,25` × 4) macro ortalama** **`rank_metric 0,9058`**
+> (1. aşama `0,8818`'e göre **`+0,0240`**; macro AUC `0,9400 → 0,9634`, macro `S@0,25 0,7074 → 0,7332`)
+> olarak genel skorla (`0,9047`) neredeyse özdeş kalır. TDA **4 kaynağın tamamında pozitif kazanç**
+> sağlar (`chestxray14 +0,0260`, `padchest +0,0144`, `jsrt +0,0513`, `openi +0,0042`) ve en büyük
+> artış omurganın ön-eğitimde görmediği kaynaklarda (`UNSEEN Δrank +0,0400` vs. `SEEN +0,0224`) oluşur.
+>
+> 📈 **İstatistiksel anlamlılık (`V6.9y` — DeLong ve Eşleştirilmiş Bootstrap, `B = 2.000`):**
+> Yalnız 1. katman vs. iki katmanlı saf `1.600` TDA füzyonu (`w = 0,55`):
+> - **NODE21 kilitli test (`734`):** DeLong Top-1 AUC `0,9446 → 0,9661` (`Δ = +0,0215`, %95 GA `[+0,0115, +0,0316]`, `z = 4,209`, **`p = 2,56 × 10⁻⁵`**); Noisy-OR `0,9593 → 0,9854` (`p = 1,39 × 10⁻⁷`); eşleştirilmiş bootstrap `Δrank_metric` ort. `+0,0229` (`[+0,0108, +0,0356]`, `2000/2000`, **`p < 0,0005`**); `ΔS@0,25` pozitif yönlü (`p = 0,205`, tek başına anlamlı değil).
+> - **242 Saf JSRT LOSO (`V6.9r`):** DeLong Top-1 AUC `0,8488 → 0,9197` (`Δ = +0,0709`, %95 GA `[+0,0466, +0,0952]`, `z = 5,719`, **`p = 1,07 × 10⁻⁸`**); Noisy-OR `0,8721 → 0,9652` (`p = 3,37 × 10⁻⁸`); eşleştirilmiş bootstrap `Δrank_metric` ort. `+0,0630` (`[+0,0411, +0,0871]`, `2000/2000`, **`p < 0,0005`**); `ΔS@0,25` güçlü pozitif eğilim (`%93,7 > 0`, `p = 0,126`). 4 birincil testin 4/4'ü Holm–Bonferroni sonrası `p ≤ 2,56 × 10⁻⁵` ile anlamlıdır.
+>
+> 🔬 **Dış ön-işleme ve bit-derinliği sınırı (`V6.9x` — VinDr-CXR `OpenCXR` A/B):** 400 adet 8-bit JPEG
+> VinDr-CXR görüntüsüne resmî `DIAGNijmegen/opencxr` (Philipsen 2015) enerji normalizasyonu + akciğer
+> kırpma ve `1024` kare dolgu **sıfır etiketle (`N = 0`)** uygulandığında Aşama-1 AUC `0,6477 → 0,8411`
+> (`+0,1934`) ve füzyon AUC `0,6464 → 0,7987` (`+0,1523`, `rank 0,5084 → 0,6309`) sıçramıştır. Ancak
+> kayıplı 8-bit JPEG'te 2. aşama kübik PH tek başına `0,5458`'de kalmıştır — kayıpsız 12-bit `.mha`
+> Saf JSRT'deki `0,9704` ile bu karşıtlık, kübik PH'nin kayıplı sıkıştırmaya duyarlılığını doğrudan gösterir.
+
 Ayrıntı: `experiments.md` · `ablation_matrix.md` ·
 `LEAK_AUDIT.md`.
 

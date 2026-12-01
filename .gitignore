@@ -121,3 +121,12 @@ artifacts/xrv_weights/
 /roadmap.md
 /progress.md
 /README_DEV.md
+/HOCA_BILGILENDIRME_NOTU_SEMALI_10.docx
+/literatür/
+
+# Eski V2-V5 arsiv betikleri ve taslak klasorler (yerel diskte korunur, GitHub'da gizlenir)
+/pipelines/exp/
+/pipelines/0*.py
+/run_segmentation.ps1
+/notebooks/
+/app/

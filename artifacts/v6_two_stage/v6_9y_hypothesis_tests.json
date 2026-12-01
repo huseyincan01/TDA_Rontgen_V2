@@ -1,0 +1,196 @@
+{
+  "experiment": "V6.9y-hypothesis-tests",
+  "question": "Stage-1 Only vs Two-Stage Fusion (Stage-1 top-50 + Stage-2 Pure 1600D TDA, w=0.55) istatistiksel anlamlılık testleri",
+  "methods": "Exact two-sided DeLong test (Sun & Xu 2014) + Stratified Paired Patient Bootstrap (B=2000, seed=42) + Holm-Bonferroni",
+  "node21_locked_test_v69m": {
+    "n_patients": 734,
+    "n_positives": 172,
+    "n_controls": 562,
+    "n_lesions": 229,
+    "point_official": {
+      "stage1": {
+        "auc": 0.9446,
+        "s025": 0.7031,
+        "s050": 0.7642,
+        "rank_metric": 0.8842
+      },
+      "fusion": {
+        "auc": 0.9661,
+        "s025": 0.7205,
+        "s050": 0.7642,
+        "rank_metric": 0.9047
+      }
+    },
+    "delong_top1": {
+      "auc_stage1": 0.9446,
+      "auc_fusion": 0.9661,
+      "delta_auc": 0.0215,
+      "se_delta": 0.0051,
+      "ci95_delong": [
+        0.0115,
+        0.0316
+      ],
+      "z_stat": 4.209,
+      "p_value": 2.564057737279356e-05
+    },
+    "delong_noisy_or": {
+      "auc_stage1": 0.9593,
+      "auc_fusion": 0.9854,
+      "delta_auc": 0.0261,
+      "se_delta": 0.005,
+      "ci95_delong": [
+        0.0164,
+        0.0358
+      ],
+      "z_stat": 5.266,
+      "p_value": 1.3908435658267468e-07
+    },
+    "paired_bootstrap": {
+      "reps": 2000,
+      "seed": 42,
+      "delta_auc_top1": {
+        "mean_delta": 0.0216,
+        "ci95": [
+          0.012,
+          0.0326
+        ],
+        "p_two_sided": 0.0,
+        "prob_fusion_better": 1.0
+      },
+      "delta_s025": {
+        "mean_delta": 0.0268,
+        "ci95": [
+          -0.0088,
+          0.0641
+        ],
+        "p_two_sided": 0.205,
+        "prob_fusion_better": 0.8975
+      },
+      "delta_s050": {
+        "mean_delta": 0.0006,
+        "ci95": [
+          -0.0258,
+          0.0263
+        ],
+        "p_two_sided": 1.0,
+        "prob_fusion_better": 0.456
+      },
+      "delta_rank_metric": {
+        "mean_delta": 0.0229,
+        "ci95": [
+          0.0108,
+          0.0356
+        ],
+        "p_two_sided": 0.0,
+        "prob_fusion_better": 1.0
+      }
+    }
+  },
+  "pure_jsrt_242_loso_v69r": {
+    "n_patients": 242,
+    "n_positives": 149,
+    "n_controls": 93,
+    "n_lesions": 149,
+    "point_official": {
+      "stage1": {
+        "auc": 0.8488,
+        "s025": 0.4966,
+        "s050": 0.5839,
+        "rank_metric": 0.7608
+      },
+      "fusion": {
+        "auc": 0.9197,
+        "s025": 0.5235,
+        "s050": 0.5839,
+        "rank_metric": 0.8206
+      }
+    },
+    "delong_top1": {
+      "auc_stage1": 0.8488,
+      "auc_fusion": 0.9197,
+      "delta_auc": 0.0709,
+      "se_delta": 0.0124,
+      "ci95_delong": [
+        0.0466,
+        0.0952
+      ],
+      "z_stat": 5.719,
+      "p_value": 1.0688685320930169e-08
+    },
+    "delong_noisy_or": {
+      "auc_stage1": 0.8721,
+      "auc_fusion": 0.9652,
+      "delta_auc": 0.0931,
+      "se_delta": 0.0169,
+      "ci95_delong": [
+        0.06,
+        0.1261
+      ],
+      "z_stat": 5.521,
+      "p_value": 3.3691299850841935e-08
+    },
+    "paired_bootstrap": {
+      "reps": 2000,
+      "seed": 42,
+      "delta_auc_top1": {
+        "mean_delta": 0.0713,
+        "ci95": [
+          0.0476,
+          0.098
+        ],
+        "p_two_sided": 0.0,
+        "prob_fusion_better": 1.0
+      },
+      "delta_s025": {
+        "mean_delta": 0.0379,
+        "ci95": [
+          -0.0067,
+          0.0872
+        ],
+        "p_two_sided": 0.126,
+        "prob_fusion_better": 0.937
+      },
+      "delta_s050": {
+        "mean_delta": 0.0117,
+        "ci95": [
+          -0.0336,
+          0.0604
+        ],
+        "p_two_sided": 0.745,
+        "prob_fusion_better": 0.6275
+      },
+      "delta_rank_metric": {
+        "mean_delta": 0.063,
+        "ci95": [
+          0.0411,
+          0.0871
+        ],
+        "p_two_sided": 0.0,
+        "prob_fusion_better": 1.0
+      }
+    }
+  },
+  "holm_bonferroni_primary": {
+    "NODE21_734_DeLong_AUC_Top1": {
+      "raw_p": 2.564057737279356e-05,
+      "holm_p": 2.564057737279356e-05,
+      "significant_005": true
+    },
+    "NODE21_734_Boot_rank_metric": {
+      "raw_p": 0.0,
+      "holm_p": 0.0,
+      "significant_005": true
+    },
+    "PureJSRT_242_DeLong_AUC_Top1": {
+      "raw_p": 1.0688685320930169e-08,
+      "holm_p": 2.1377370641860338e-08,
+      "significant_005": true
+    },
+    "PureJSRT_242_Boot_rank_metric": {
+      "raw_p": 0.0,
+      "holm_p": 0.0,
+      "significant_005": true
+    }
+  },
+  "elapsed_s": 94.5
+}

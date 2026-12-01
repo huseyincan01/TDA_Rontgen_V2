@@ -1,0 +1,325 @@
+{
+  "experiment": "V6.9w-per-source-macro",
+  "model": "V6.9m deployed pure-1600 TDA + Foundation Stage-1 (no retraining, no tuning)",
+  "test_patients": 734,
+  "test_controls": 562,
+  "test_positives": 172,
+  "seal_check": {
+    "rank_metric": 0.9047,
+    "auc": 0.9661,
+    "S025": 0.7205,
+    "S050": 0.7642
+  },
+  "stage1_only": {
+    "chestxray14": {
+      "n_patients": 89,
+      "n_lesions": 138,
+      "auc": 0.958,
+      "sens": {
+        "0.125": 0.5942,
+        "0.25": 0.6812,
+        "0.5": 0.7536
+      },
+      "rank_metric": 0.8888
+    },
+    "padchest": {
+      "n_patients": 58,
+      "n_lesions": 66,
+      "auc": 0.9445,
+      "sens": {
+        "0.125": 0.6364,
+        "0.25": 0.7273,
+        "0.5": 0.8182
+      },
+      "rank_metric": 0.8902
+    },
+    "jsrt": {
+      "n_patients": 19,
+      "n_lesions": 19,
+      "auc": 0.8679,
+      "sens": {
+        "0.125": 0.3684,
+        "0.25": 0.4211,
+        "0.5": 0.5789
+      },
+      "rank_metric": 0.7562
+    },
+    "openi": {
+      "n_patients": 6,
+      "n_lesions": 6,
+      "auc": 0.9896,
+      "sens": {
+        "0.125": 0.8333,
+        "0.25": 1.0,
+        "0.5": 1.0
+      },
+      "rank_metric": 0.9922
+    },
+    "SEEN_union": {
+      "n_patients": 147,
+      "n_lesions": 204,
+      "auc": 0.9526,
+      "sens": {
+        "0.125": 0.6078,
+        "0.25": 0.6961,
+        "0.5": 0.7745
+      },
+      "rank_metric": 0.8885
+    },
+    "UNSEEN_union": {
+      "n_patients": 25,
+      "n_lesions": 25,
+      "auc": 0.8971,
+      "sens": {
+        "0.125": 0.48,
+        "0.25": 0.56,
+        "0.5": 0.68
+      },
+      "rank_metric": 0.8128
+    },
+    "ALL_overall": {
+      "n_patients": 172,
+      "n_lesions": 229,
+      "auc": 0.9446,
+      "sens": {
+        "0.125": 0.5939,
+        "0.25": 0.6812,
+        "0.5": 0.7642
+      },
+      "rank_metric": 0.8787
+    },
+    "MACRO_4_SOURCES": {
+      "n_sources": 4,
+      "weights": "equal (0.25 each)",
+      "auc": 0.94,
+      "sens": {
+        "0.125": 0.6081,
+        "0.25": 0.7074,
+        "0.5": 0.7877
+      },
+      "rank_metric": 0.8818
+    }
+  },
+  "stage2_tda_only": {
+    "chestxray14": {
+      "n_patients": 89,
+      "n_lesions": 138,
+      "auc": 0.9498,
+      "sens": {
+        "0.125": 0.0652,
+        "0.25": 0.1014,
+        "0.5": 0.1667
+      },
+      "rank_metric": 0.7377
+    },
+    "padchest": {
+      "n_patients": 58,
+      "n_lesions": 66,
+      "auc": 0.9244,
+      "sens": {
+        "0.125": 0.0909,
+        "0.25": 0.1364,
+        "0.5": 0.2273
+      },
+      "rank_metric": 0.7274
+    },
+    "jsrt": {
+      "n_patients": 19,
+      "n_lesions": 19,
+      "auc": 0.9595,
+      "sens": {
+        "0.125": 0.0,
+        "0.25": 0.0526,
+        "0.5": 0.1053
+      },
+      "rank_metric": 0.7328
+    },
+    "openi": {
+      "n_patients": 6,
+      "n_lesions": 6,
+      "auc": 0.9416,
+      "sens": {
+        "0.125": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.1667
+      },
+      "rank_metric": 0.7062
+    },
+    "SEEN_union": {
+      "n_patients": 147,
+      "n_lesions": 204,
+      "auc": 0.9398,
+      "sens": {
+        "0.125": 0.0735,
+        "0.25": 0.1127,
+        "0.5": 0.1863
+      },
+      "rank_metric": 0.733
+    },
+    "UNSEEN_union": {
+      "n_patients": 25,
+      "n_lesions": 25,
+      "auc": 0.9552,
+      "sens": {
+        "0.125": 0.0,
+        "0.25": 0.04,
+        "0.5": 0.12
+      },
+      "rank_metric": 0.7264
+    },
+    "ALL_overall": {
+      "n_patients": 172,
+      "n_lesions": 229,
+      "auc": 0.942,
+      "sens": {
+        "0.125": 0.0655,
+        "0.25": 0.1048,
+        "0.5": 0.179
+      },
+      "rank_metric": 0.7327
+    },
+    "MACRO_4_SOURCES": {
+      "n_sources": 4,
+      "weights": "equal (0.25 each)",
+      "auc": 0.9438,
+      "sens": {
+        "0.125": 0.039,
+        "0.25": 0.0726,
+        "0.5": 0.1665
+      },
+      "rank_metric": 0.726
+    }
+  },
+  "fusion_w055": {
+    "chestxray14": {
+      "n_patients": 89,
+      "n_lesions": 138,
+      "auc": 0.9758,
+      "sens": {
+        "0.125": 0.6087,
+        "0.25": 0.7319,
+        "0.5": 0.7754
+      },
+      "rank_metric": 0.9148
+    },
+    "padchest": {
+      "n_patients": 58,
+      "n_lesions": 66,
+      "auc": 0.9637,
+      "sens": {
+        "0.125": 0.6364,
+        "0.25": 0.7273,
+        "0.5": 0.7879
+      },
+      "rank_metric": 0.9046
+    },
+    "jsrt": {
+      "n_patients": 19,
+      "n_lesions": 19,
+      "auc": 0.9187,
+      "sens": {
+        "0.125": 0.3158,
+        "0.25": 0.4737,
+        "0.5": 0.5263
+      },
+      "rank_metric": 0.8075
+    },
+    "openi": {
+      "n_patients": 6,
+      "n_lesions": 6,
+      "auc": 0.9953,
+      "sens": {
+        "0.125": 1.0,
+        "0.25": 1.0,
+        "0.5": 1.0
+      },
+      "rank_metric": 0.9964
+    },
+    "SEEN_union": {
+      "n_patients": 147,
+      "n_lesions": 204,
+      "auc": 0.971,
+      "sens": {
+        "0.125": 0.6176,
+        "0.25": 0.7304,
+        "0.5": 0.7794
+      },
+      "rank_metric": 0.9109
+    },
+    "UNSEEN_union": {
+      "n_patients": 25,
+      "n_lesions": 25,
+      "auc": 0.9371,
+      "sens": {
+        "0.125": 0.48,
+        "0.25": 0.6,
+        "0.5": 0.64
+      },
+      "rank_metric": 0.8528
+    },
+    "ALL_overall": {
+      "n_patients": 172,
+      "n_lesions": 229,
+      "auc": 0.9661,
+      "sens": {
+        "0.125": 0.6026,
+        "0.25": 0.7162,
+        "0.5": 0.7642
+      },
+      "rank_metric": 0.9036
+    },
+    "MACRO_4_SOURCES": {
+      "n_sources": 4,
+      "weights": "equal (0.25 each)",
+      "auc": 0.9634,
+      "sens": {
+        "0.125": 0.6402,
+        "0.25": 0.7332,
+        "0.5": 0.7724
+      },
+      "rank_metric": 0.9058
+    }
+  },
+  "gain_fusion_minus_stage1": {
+    "chestxray14": {
+      "delta_auc": 0.0178,
+      "delta_S025": 0.0507,
+      "delta_rank": 0.026
+    },
+    "padchest": {
+      "delta_auc": 0.0192,
+      "delta_S025": 0.0,
+      "delta_rank": 0.0144
+    },
+    "jsrt": {
+      "delta_auc": 0.0508,
+      "delta_S025": 0.0526,
+      "delta_rank": 0.0513
+    },
+    "openi": {
+      "delta_auc": 0.0057,
+      "delta_S025": 0.0,
+      "delta_rank": 0.0042
+    },
+    "SEEN_union": {
+      "delta_auc": 0.0184,
+      "delta_S025": 0.0343,
+      "delta_rank": 0.0224
+    },
+    "UNSEEN_union": {
+      "delta_auc": 0.04,
+      "delta_S025": 0.04,
+      "delta_rank": 0.04
+    },
+    "ALL_overall": {
+      "delta_auc": 0.0215,
+      "delta_S025": 0.035,
+      "delta_rank": 0.0249
+    },
+    "MACRO_4_SOURCES": {
+      "delta_auc": 0.0234,
+      "delta_S025": 0.0258,
+      "delta_rank": 0.024
+    }
+  }
+}
