@@ -348,6 +348,26 @@ are reported ([`v6_9r_true_jsrt_external.py`](pipelines/v6_two_stage/v6_9r_true_
 > **0.9006 → 0.9662** (+6.6 points; +4.7 over the published 3-TTA baseline). Gains come almost
 > entirely from Stage 1 (`S@0.25: 0.4899 → 0.5772`), and **10 labeled images capture 55% of the gain,
 > while 40 capture 76%**. These rows **require local labels** and are never used for zero-shot claims.
+>
+> 🚀 **V7.0 — 0-JSRT 5-Fold OOF, Matched Radiomics Attribution & Platt Calibration (`v7_0_oof_nojsrt_master.py`).**
+> To eliminate Stage-1→Stage-2 in-sample proposal bias while excluding all 242 JSRT patients (149
+> positive + 93 healthy controls) from training, PI range fitting, and validation calibration, we
+> trained 5 stratified OOF Stage-1 folds with dynamic 1:1 control resampling (`3,246` non-JSRT train
+> patients) and extracted both pure 1,600-D TDA and 92-D classical radiomics (`GLCM`, `HOG`, `LoG`,
+> `Sobel`, center-ring & intensity stats) on the exact same `153,186` OOF proposals:
+> * **242 Pure JSRT External (0 JSRT seen):** Stage-1 ensemble `rank 0.7635` (`AUC 0.8547`) → **TDA
+>   Fusion `0.8416`** (`AUC 0.9431` / `Noisy-OR 0.9802`, `S@0.25 0.5369`, DeLong vs. S1 `p = 1.35e-8`;
+>   Platt fusion `rank 0.8479`, `AUC 0.9762`). Pure TDA significantly outperformed 92-D classical
+>   radiomics (`0.9799` vs. `0.9510` Stage-2 AUC, `p = 0.0019`; `0.9431` vs. `0.9258` fusion AUC,
+>   `p = 0.0213`).
+> * **734 NODE21 Test (0 JSRT trained):** Stage-1 `rank 0.8747` (`AUC 0.9407`) → **TDA Fusion
+>   `0.9069`** (`AUC 0.9748` / `Noisy-OR 0.9922`, DeLong vs. S1 `p = 5.08e-8`; 4-source macro
+>   `0.8531 → 0.9055`). Pure TDA outperformed classical radiomics (`0.9854` vs. `0.9543` Stage-2 AUC,
+>   `p = 4.61e-6`; `0.9748` vs. `0.9651` fusion AUC, `p = 0.0049`).
+> * **Platt Calibration & Latency:** Post-hoc Platt scaling (fit on unbalanced 693 non-JSRT val
+>   proposals) reduced `ECE` from `0.2049 → 0.0010` (NODE21) and `0.3603 → 0.0087` (JSRT). Measured
+>   latency: Stage-1 `297 ms` (single) / `1.3 s` (5-fold ensemble); Stage-2 TDA `~0.8 s/patient`
+>   (3× faster than 92-D radiomics at `~2.4 s/patient`).
 
 ---
 ---
@@ -689,3 +709,22 @@ sayıları kullanılır. Ayrıntı ve izolasyon denetimi: `LEAK_AUDIT.md` §9.7�
 > 1. aşamadan gelir (S@0.25: 0,4899 → 0,5772) ve **10 etiket kazanımın %55'ini, 40 etiket %76'sını**
 > getirir. Bu satırlar **yerel etiket gerektirir**; sıfır-eğitim iddialarında kullanılmaz
 > (`experiments.md` §V6.9.19, `LEAK_AUDIT.md` §9.9).
+>
+> 🚀 **V7.0 — 0-JSRT 5-Katlı OOF, Eşleştirilmiş Radyomik Ablasyonu ve Platt Kalibrasyonu (`v7_0_oof_nojsrt_master.py`).**
+> Aşama-1 → Aşama-2 *in-sample proposal bias* etkisini ortadan kaldırmak ve 242 JSRT hastasının
+> tamamını (149 pozitif + 93 sağlıklı kontrol) eğitim, PI aralıkları ve `val` kalibrasyonundan %100
+> dışlamak için dinamik 1:1 kontrol örneklemeli 5-fold OOF Aşama-1 (`3.246` JSRT-dışı hasta) eğitildi;
+> birebir aynı `153.186` OOF adayı üzerinde saf 1.600D TDA ile 92D klasik radyomik (`GLCM`, `HOG`,
+> `LoG`, `Sobel`, merkez-halka ve yoğunluk) kıyaslandı:
+> * **242 Saf JSRT Dış Test (0 JSRT):** Aşama-1 ensemble `rank 0,7635` (`AUC 0,8547`) → **TDA
+>   Füzyon `0,8416`** (`AUC 0,9431` / `Noisy-OR 0,9802`, `S@0,25 0,5369`, DeLong vs. A1 `p = 1,35e-8`;
+>   Platt füzyon `rank 0,8479`, `AUC 0,9762`). Saf TDA, klasik radyomiği anlamlı biçimde geçti
+>   (`0,9799` vs `0,9510` Aşama-2 AUC, `p = 0,0019`; `0,9431` vs `0,9258` füzyon AUC, `p = 0,0213`).
+> * **734 NODE21 Test (0 JSRT eğitimli):** Aşama-1 `rank 0,8747` (`AUC 0,9407`) → **TDA Füzyon
+>   `0,9069`** (`AUC 0,9748` / `Noisy-OR 0,9922`, DeLong vs. A1 `p = 5,08e-8`; 4-kaynak makro
+>   `0,8531 → 0,9055`). Saf TDA klasik radyomiği geçti (`0,9854` vs `0,9543` Aşama-2 AUC,
+>   `p = 4,61e-6`; `0,9748` vs `0,9651` füzyon AUC, `p = 0,0049`).
+> * **Platt Kalibrasyonu ve Süre:** Dengelenmemiş 693 JSRT-dışı `val` adayında uydurulan Platt
+>   ölçekleme `ECE` hatasını `0,2049 → 0,0010` (NODE21) ve `0,3603 → 0,0087` (JSRT) düzeyine indirdi.
+>   Ölçülen süre: Aşama-1 `297 ms` (tek model) / `1,3 sn` (5-fold ensemble); Aşama-2 TDA
+>   `~0,8 sn/hasta` (92D radyomik `~2,4 sn/hasta`'dan 3× hızlı).

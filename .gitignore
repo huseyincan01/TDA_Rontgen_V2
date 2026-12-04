@@ -104,6 +104,11 @@ artifacts/figures/hoca_semalar/
 artifacts/v6_two_stage/checkpoints/
 # Türetilmiş önbellek (yeniden üretilebilir: --recompute) → takip edilmez
 artifacts/v6_two_stage/*.npz
+# V7 OOF (hafif JSON rapor takip edilir; checkpoint/cache/smoke edilmez)
+!artifacts/v7_oof_nojsrt/
+artifacts/v7_oof_nojsrt/checkpoints/
+artifacts/v7_oof_nojsrt/*.npz
+artifacts/v7_oof_nojsrt_smoke/
 # V6.7 gönderim modelleri (~105 MB + joblib) ve gömülü xrv ağırlıkları (~350 MB)
 artifacts/v6_two_stage/submission_fulldata/
 submission_docker/weights/

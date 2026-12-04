@@ -74,6 +74,22 @@ Key architectural decisions and their rationale:
 
 > On the lossless 12-bit external site (JSRT), zero-shot performance starts strong and reaches in-domain test levels with a small number of local labels. On the lower-quality 8-bit JPEG site (VinDr), zero-shot starts lower, while the relative gain from site calibration is larger.
 
+### V7.0 — Leak-Free 5-Fold OOF (0-JSRT) + Feature Attribution & Calibration
+
+To eliminate Stage-1→Stage-2 in-sample proposal bias while keeping **100% of JSRT (149 positives + 93 healthy controls = 242 patients)** isolated from training, PI range fitting, and validation calibration, we trained a 5-fold stratified OOF Stage-1 ensemble with dynamic 1:1 control resampling (`v7_0_oof_nojsrt_master.py`) and benchmarked pure 1,600-D TDA against 92-D classical radiomics (`GLCM`, `HOG`, `LoG`, `Sobel`, center-ring & intensity stats) on the exact same `153,186` OOF proposals:
+
+| Cohort (`V7.0`, 0-JSRT Trained) | Stage-1 Only (5-Fold Ens) | S1 + Classical Radiomics (`92D`) | **S1 + Pure TDA (`1,600D`)** | DeLong `p` (TDA vs. Rad) |
+| :--- | ---: | ---: | ---: | ---: |
+| **242 Pure JSRT (Zero-Shot External)** — `rank_metric` | 0.7635 | 0.8236 | **0.8416** *(Platt: **0.8479**)* | — |
+| **242 Pure JSRT** — Patient AUC (Top-1 / Noisy-OR) | 0.8547 / 0.8851 | 0.9258 / 0.9644 | **0.9431 / 0.9802** *(Platt: **0.9762 / 0.9891**)* | **0.0213 / 0.0013** |
+| **242 Pure JSRT** — Stage-2 Only AUC (TDA vs. Rad) | — | 0.9510 | **0.9799** | **0.0019** |
+| **734 NODE21 Test** — `rank_metric` / 4-Source Macro | 0.8747 / 0.8531 | 0.9029 / 0.8881 | **0.9069 / 0.9055** | — |
+| **734 NODE21 Test** — Patient AUC (Top-1 / Noisy-OR) | 0.9407 / 0.9522 | 0.9651 / 0.9819 | **0.9748 / 0.9922** *(Platt: **0.9869 / 0.9957**)* | **0.0049 / 0.0049** |
+| **734 NODE21 Test** — Stage-2 Only AUC (TDA vs. Rad) | — | 0.9543 | **0.9854** | **4.61e-6** |
+
+* **Post-hoc Platt calibration:** Reduced candidate-level `ECE` from `0.2049 → 0.0010` (`Brier 0.0931 → 0.0078`) on NODE21 test and `0.3603 → 0.0087` (`Brier 0.2198 → 0.0152`) on 242 JSRT.
+* **Per-patient latency (RTX 4050 + 8-thread CPU):** Stage-1 `297 ms` (single) / `1.3 s` (5-fold ensemble); Stage-2 TDA **`~0.8 s/patient`** (3× faster than 92-D classical radiomics at `~2.4 s/patient`).
+
 ---
 
 ## Setup and Expected Data Layout
@@ -137,6 +153,7 @@ For the offline (`--network=none`) Grand-Challenge container setup and I/O contr
 pipelines/v6_two_stage/     Training, inference, and ablation scripts for the two-stage pipeline
 src/node21_tda/             TDA feature extractor, lung segmentation, and data utilities
 artifacts/v6_two_stage/     JSON evaluation logs (checkpoints and caches are gitignored)
+artifacts/v7_oof_nojsrt/    V7.0 0-JSRT 5-fold OOF JSON report (checkpoints/caches gitignored)
 submission_docker/          Grand-Challenge Docker container (Dockerfile, process.py)
 data/, dataset_node21/      Data directories (excluded from version control)
 ```
@@ -153,11 +170,11 @@ data/, dataset_node21/      Data directories (excluded from version control)
 
 ### Planned Improvements (Roadmap)
 
-* **Out-of-Fold (OOF) Stage-1 proposals:** Generate Stage-2 training proposals via $K$-fold OOF Stage-1 models so Stage-2 learns strictly from unseen-patient proposal distributions (*eliminating in-sample proposal bias*).
-* **Matched-proposal feature attribution:** Benchmark `TDA-HGB` against classical radiomics/texture features (`GLCM`, `HOG`, `LoG`, intensity statistics) on the exact same frozen Stage-1 proposals to isolate the topological gain.
-* **Domain-shift & 8-bit JPEG resilience:** Introduce uncertainty-gated late fusion (and 8-bit-robust filtrations) so lossy external sites (`V6.9x` VinDr-CXR) do not degrade Stage-1 ranking when topological signal quality drops.
-* **Spatially-aware TDA & box refinement:** Explore center-weighted / multiparameter filtrations (mitigating 1-parameter PH spatial blindness) and lightweight box refinement to strengthen strict operating-point sensitivity (`S@0.25`).
-* **Inference gating & probability calibration:** Add Stage-1 early-exit gating to skip CPU PH on clear negatives, and report calibrated probabilities (`ECE` / `Brier score`).
+* ✅ **Out-of-Fold (OOF) Stage-1 proposals (`V7.0`):** Completed with 5-fold stratified OOF + dynamic 1:1 control resampling (0 JSRT in train/val), lifting 242 Pure JSRT `rank_metric` to `0.8416` (`0.8479` Platt) and NODE21 test to `0.9069` (`AUC 0.9748`).
+* ✅ **Matched-proposal feature attribution (`V7.0`):** Completed on identical `153,186` OOF proposals; pure 1,600-D TDA significantly outperformed 92-D classical radiomics on both 242 JSRT (`p = 0.0019` Stage-2, `p = 0.0213` fusion) and 734 NODE21 (`p = 4.61e-6` Stage-2, `p = 0.0049` fusion).
+* ✅ **Probability calibration & latency audit (`V7.0`):** Post-hoc Platt scaling reduced `ECE` by >97% (`0.2049 → 0.0010` NODE21, `0.3603 → 0.0087` JSRT); measured TDA CPU latency is `~0.8 s/patient`.
+* 🔲 **Domain-shift & 8-bit JPEG resilience:** Introduce uncertainty-gated late fusion (and 8-bit-robust filtrations) so lossy external sites (`V6.9x` VinDr-CXR) do not degrade Stage-1 ranking when topological signal quality drops.
+* 🔲 **Spatially-aware TDA, box refinement & early-exit gating:** Explore center-weighted / multiparameter filtrations (mitigating 1-parameter PH spatial blindness), lightweight box refinement for `S@0.25`, and Stage-1 early-exit gating to skip CPU PH on clear negatives.
 
 ---
 
@@ -241,6 +258,22 @@ Mimariyi şekillendiren temel tasarım kararları ve gerekçeleri:
 
 > Kayıpsız 12-bit dış merkezde (JSRT) sıfır-eğitim performansı yüksek başlamakta ve az sayıda yerel etiketle kurum içi test düzeyine ulaşmaktadır. Düşük kaliteli 8-bit JPEG merkezde (VinDr) sıfır-eğitim düşük başlamakta, ancak yerel kalibrasyonun sağladığı göreli artış daha büyük olmaktadır.
 
+### V7.0 — Sızıntısız 5-Katlı OOF (0-JSRT) + Özellik Ayrıştırma ve Kalibrasyon
+
+Aşama-1 → Aşama-2 eğitim dağılım kaymasını (*in-sample proposal bias*) gidermek ve **242 JSRT hastasının tamamını (149 nodüllü + 93 sağlıklı kontrol)** eğitim, PI aralıkları ve doğrulama kalibrasyonundan %100 izole tutmak için dinamik 1:1 kontrol örneklemeli 5-fold OOF Aşama-1 topluluğu eğitildi (`v7_0_oof_nojsrt_master.py`). Birebir aynı `153.186` OOF adayı üzerinde saf 1.600D TDA ile 92D klasik radyomik (`GLCM`, `HOG`, `LoG`, `Sobel`, merkez-halka ve yoğunluk istatistikleri) kıyaslandı:
+
+| Kohort (`V7.0`, 0-JSRT Eğitimli) | Yalnız Aşama-1 (5-Fold Ens) | A1 + Klasik Radyomik (`92D`) | **A1 + Saf TDA (`1.600D`)** | DeLong `p` (TDA vs. Rad) |
+| :--- | ---: | ---: | ---: | ---: |
+| **242 Saf JSRT (Sıfır-Eğitim Dış)** — `rank_metric` | 0,7635 | 0,8236 | **0,8416** *(Platt: **0,8479**)* | — |
+| **242 Saf JSRT** — Hasta AUC (Top-1 / Noisy-OR) | 0,8547 / 0,8851 | 0,9258 / 0,9644 | **0,9431 / 0,9802** *(Platt: **0,9762 / 0,9891**)* | **0,0213 / 0,0013** |
+| **242 Saf JSRT** — Yalnız Aşama-2 AUC (TDA vs. Rad) | — | 0,9510 | **0,9799** | **0,0019** |
+| **734 NODE21 Test** — `rank_metric` / 4-Kaynak Makro | 0,8747 / 0,8531 | 0,9029 / 0,8881 | **0,9069 / 0,9055** | — |
+| **734 NODE21 Test** — Hasta AUC (Top-1 / Noisy-OR) | 0,9407 / 0,9522 | 0,9651 / 0,9819 | **0,9748 / 0,9922** *(Platt: **0,9869 / 0,9957**)* | **0,0049 / 0,0049** |
+| **734 NODE21 Test** — Yalnız Aşama-2 AUC (TDA vs. Rad) | — | 0,9543 | **0,9854** | **4,61e-6** |
+
+* **Post-hoc Platt kalibrasyonu:** Aday düzeyi `ECE` hatasını NODE21 testte `0,2049 → 0,0010` (`Brier 0,0931 → 0,0078`), 242 JSRT'de `0,3603 → 0,0087` (`Brier 0,2198 → 0,0152`) düzeyine indirdi.
+* **Hasta başı çıkarım süresi (RTX 4050 + 8 iş parçacığı CPU):** Aşama-1 `297 ms` (tek model) / `1,3 sn` (5-fold ensemble); Aşama-2 TDA **`~0,8 sn/hasta`** (92D klasik radyomikten `~2,4 sn/hasta` 3× hızlı).
+
 ---
 
 ## Kurulum ve Veri Düzeni
@@ -304,6 +337,7 @@ python pipelines/v6_two_stage/v6_7_submission_infer.py --smoke
 pipelines/v6_two_stage/     İki aşamalı hattın eğitim, çıkarım ve ablasyon betikleri
 src/node21_tda/             TDA özellik çıkarıcı, akciğer segmentasyonu ve veri yardımcıları
 artifacts/v6_two_stage/     JSON ölçüm kayıtları (ağırlık ve önbellekler gitignore altında)
+artifacts/v7_oof_nojsrt/    V7.0 0-JSRT 5-fold OOF JSON raporu (ağırlık/önbellek gitignore)
 submission_docker/          Grand-Challenge Docker konteyneri (Dockerfile, process.py)
 data/, dataset_node21/      Veri dizinleri (sürüm kontrolü dışı)
 ```
@@ -320,11 +354,11 @@ data/, dataset_node21/      Veri dizinleri (sürüm kontrolü dışı)
 
 ### Planlanan İyileştirmeler (Yol Haritası)
 
-* **Out-of-Fold (OOF) 1. Aşama aday üretimi:** 2. aşama eğitim adaylarını $K$-katlı OOF 1. aşama modellerinden üreterek Aşama 1 → Aşama 2 arasındaki eğitim-test aday dağılımı kaymasını (*in-sample proposal bias*) tamamen ortadan kaldırmak.
-* **Eşleştirilmiş adaylarda özellik ayrıştırma ablasyonu:** Birebir aynı dondurulmuş 1. aşama adayları üzerinde `TDA-HGB` ile klasik radyomik/doku özelliklerini (`GLCM`, `HOG`, `LoG`, yoğunluk istatistikleri) kafa kafaya kıyaslayarak topolojik katkıyı doğrudan izole etmek.
-* **8-bit JPEG ve domain-shift dayanıklılığı:** Kayıplı dış merkezlerde (`V6.9x` VinDr-CXR) topolojik sinyal zayıfladığında 1. aşama sıralamasını bozmamak için güven-kapılı geç füzyon (*uncertainty-gated fusion*) ve 8-bit dayanıklı filtrasyonlar eklemek.
-* **Uzamsal duyarlı TDA ve kutu iyileştirme:** 1-parametreli yoğunluk kalıcı homolojisinin konum körlüğünü azaltan merkez-ağırlıklı / çok-parametreli filtrasyonlar ve sert çalışma eşiği (`S@0,25`) için hafif kutu düzeltme adımı geliştirmek.
-* **Erken eleme (*early-exit*) ve olasılık kalibrasyonu:** Bariz negatiflerde CPU PH hesabını atlayarak hasta başı çıkarım süresini düşürmek ve kalibre olasılık metriklerini (`ECE` / `Brier`) raporlamak.
+* ✅ **Out-of-Fold (OOF) 1. Aşama aday üretimi (`V7.0`):** 5-fold stratifike OOF + dinamik 1:1 kontrol örneklemesi (0-JSRT) ile tamamlandı; 242 Saf JSRT `rank_metric` `0,8416`'ya (`0,8479` Platt), NODE21 test `0,9069`'a (`AUC 0,9748`) yükseldi.
+* ✅ **Eşleştirilmiş adaylarda özellik ayrıştırma ablasyonu (`V7.0`):** Birebir aynı `153.186` OOF adayında saf 1.600D TDA, 92D klasik radyomiği hem 242 JSRT'de (`p = 0,0019` Aşama-2, `p = 0,0213` füzyon) hem 734 NODE21'de (`p = 4,61e-6` Aşama-2, `p = 0,0049` füzyon) istatistiksel olarak geçti.
+* ✅ **Olasılık kalibrasyonu ve çıkarım süresi ölçümü (`V7.0`):** Post-hoc Platt ölçekleme `ECE`'yi >%97 düşürdü (`0,2049 → 0,0010` NODE21, `0,3603 → 0,0087` JSRT); TDA CPU süresi `~0,8 sn/hasta` ölçüldü.
+* 🔲 **8-bit JPEG ve domain-shift dayanıklılığı:** Kayıplı dış merkezlerde (`V6.9x` VinDr-CXR) topolojik sinyal zayıfladığında 1. aşama sıralamasını bozmamak için güven-kapılı geç füzyon (*uncertainty-gated fusion*) ve 8-bit dayanıklı filtrasyonlar eklemek.
+* 🔲 **Uzamsal duyarlı TDA, kutu iyileştirme ve erken eleme:** 1-parametreli yoğunluk kalıcı homolojisinin konum körlüğünü azaltan merkez-ağırlıklı / çok-parametreli filtrasyonlar, `S@0,25` için hafif kutu düzeltme ve bariz negatiflerde CPU PH atlayan erken eleme (*early-exit gating*) geliştirmek.
 
 ---
 
