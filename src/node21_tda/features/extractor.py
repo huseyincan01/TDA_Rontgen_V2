@@ -75,7 +75,7 @@ class ZoneTDAExtractor:
             0,
             255,
         ).astype(np.uint8)
-        filtration = np.zeros_like(scaled, dtype=np.uint8)
+        filtration = np.full_like(scaled, 255, dtype=np.uint8)
         filtration[tissue_mask] = 255 - scaled[tissue_mask]
         return filtration
 

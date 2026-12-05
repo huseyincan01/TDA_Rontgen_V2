@@ -1,0 +1,973 @@
+{
+  "experiment": "V7.1_mask_border_fix_255",
+  "total_seconds": 2912.1,
+  "ranges_v71": {
+    "h0_birth": [
+      0.0,
+      227.0
+    ],
+    "h0_pers": [
+      0.0,
+      223.0
+    ],
+    "h1_birth": [
+      13.0,
+      247.0
+    ],
+    "h1_pers": [
+      0.0,
+      32.0
+    ],
+    "n_h0": 28171,
+    "n_h1": 39343
+  },
+  "calibration": {
+    "test734_raw": {
+      "ece": 0.20971,
+      "brier": 0.09601
+    },
+    "test734_platt": {
+      "ece": 0.00086,
+      "brier": 0.00788
+    },
+    "jsrt242_raw": {
+      "ece": 0.36134,
+      "brier": 0.22166
+    },
+    "jsrt242_platt": {
+      "ece": 0.0076,
+      "brier": 0.01512
+    }
+  },
+  "delong_v71_vs_v70": {
+    "jsrt242_fusion": {
+      "top1": {
+        "auc_stage1": 0.9431,
+        "auc_fusion": 0.9378,
+        "delta_auc": -0.0053,
+        "se_delta": 0.0034,
+        "ci95_delong": [
+          -0.0119,
+          0.0013
+        ],
+        "z_stat": -1.565,
+        "p_value": 0.11759083198971992
+      },
+      "noisy_or": {
+        "auc_stage1": 0.9802,
+        "auc_fusion": 0.9769,
+        "delta_auc": -0.0033,
+        "se_delta": 0.0021,
+        "ci95_delong": [
+          -0.0075,
+          0.0008
+        ],
+        "z_stat": -1.573,
+        "p_value": 0.11583086705240522
+      }
+    },
+    "jsrt242_tda_only": {
+      "top1": {
+        "auc_stage1": 0.9799,
+        "auc_fusion": 0.9746,
+        "delta_auc": -0.0053,
+        "se_delta": 0.0074,
+        "ci95_delong": [
+          -0.0199,
+          0.0092
+        ],
+        "z_stat": -0.718,
+        "p_value": 0.4726507267467869
+      },
+      "noisy_or": {
+        "auc_stage1": 0.9891,
+        "auc_fusion": 0.9859,
+        "delta_auc": -0.0032,
+        "se_delta": 0.0018,
+        "ci95_delong": [
+          -0.0068,
+          0.0003
+        ],
+        "z_stat": -1.796,
+        "p_value": 0.07245474173549632
+      }
+    },
+    "test734_fusion": {
+      "top1": {
+        "auc_stage1": 0.9748,
+        "auc_fusion": 0.9738,
+        "delta_auc": -0.0011,
+        "se_delta": 0.0014,
+        "ci95_delong": [
+          -0.0038,
+          0.0017
+        ],
+        "z_stat": -0.774,
+        "p_value": 0.4390674339715469
+      },
+      "noisy_or": {
+        "auc_stage1": 0.9922,
+        "auc_fusion": 0.9913,
+        "delta_auc": -0.0009,
+        "se_delta": 0.0008,
+        "ci95_delong": [
+          -0.0025,
+          0.0007
+        ],
+        "z_stat": -1.09,
+        "p_value": 0.27564238417533504
+      }
+    },
+    "test734_tda_only": {
+      "top1": {
+        "auc_stage1": 0.9854,
+        "auc_fusion": 0.9803,
+        "delta_auc": -0.0052,
+        "se_delta": 0.0029,
+        "ci95_delong": [
+          -0.0108,
+          0.0005
+        ],
+        "z_stat": -1.797,
+        "p_value": 0.07234884505903048
+      },
+      "noisy_or": {
+        "auc_stage1": 0.9924,
+        "auc_fusion": 0.9913,
+        "delta_auc": -0.0011,
+        "se_delta": 0.0006,
+        "ci95_delong": [
+          -0.0023,
+          0.0001
+        ],
+        "z_stat": -1.795,
+        "p_value": 0.07270454116423945
+      }
+    }
+  },
+  "jsrt242_external": {
+    "n_patients": 242,
+    "n_positives": 149,
+    "n_controls": 93,
+    "n_lesions": 149,
+    "arms": {
+      "stage1_only": {
+        "rank_metric": 0.7635,
+        "auc_top1": 0.8547,
+        "auc_noisy_or": 0.8851,
+        "s0125": 0.4362,
+        "s025": 0.4899,
+        "s050": 0.5772,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.0843,
+            "TP": 128,
+            "TN": 66,
+            "FP": 27,
+            "FN": 21,
+            "TPR": 85.91,
+            "TNR": 70.97,
+            "FNR": 14.09,
+            "FPR": 29.03,
+            "PPV": 82.58
+          },
+          "sens_ge_90": {
+            "thr": 0.0729,
+            "TP": 135,
+            "TN": 52,
+            "FP": 41,
+            "FN": 14,
+            "TPR": 90.6,
+            "TNR": 55.91,
+            "FNR": 9.4,
+            "FPR": 44.09,
+            "PPV": 76.7
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 58,
+            "s025": 0.4655,
+            "s050": 0.5
+          },
+          "orta": {
+            "n_lesions": 81,
+            "s025": 0.5062,
+            "s050": 0.6296
+          },
+          "buyuk": {
+            "n_lesions": 10,
+            "s025": 0.3,
+            "s050": 0.5
+          }
+        }
+      },
+      "v70_fusion": {
+        "rank_metric": 0.8416,
+        "auc_top1": 0.9431,
+        "auc_noisy_or": 0.9802,
+        "s0125": 0.4564,
+        "s025": 0.5369,
+        "s050": 0.604,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.8502,
+            "TP": 140,
+            "TN": 80,
+            "FP": 13,
+            "FN": 9,
+            "TPR": 93.96,
+            "TNR": 86.02,
+            "FNR": 6.04,
+            "FPR": 13.98,
+            "PPV": 91.5
+          },
+          "sens_ge_90": {
+            "thr": 0.8502,
+            "TP": 140,
+            "TN": 80,
+            "FP": 13,
+            "FN": 9,
+            "TPR": 93.96,
+            "TNR": 86.02,
+            "FNR": 6.04,
+            "FPR": 13.98,
+            "PPV": 91.5
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 58,
+            "s025": 0.5,
+            "s050": 0.5172
+          },
+          "orta": {
+            "n_lesions": 81,
+            "s025": 0.5926,
+            "s050": 0.6914
+          },
+          "buyuk": {
+            "n_lesions": 10,
+            "s025": 0.3,
+            "s050": 0.4
+          }
+        }
+      },
+      "v71_tda_only": {
+        "rank_metric": 0.7511,
+        "auc_top1": 0.9746,
+        "auc_noisy_or": 0.9859,
+        "s0125": 0.0336,
+        "s025": 0.0805,
+        "s050": 0.1074,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.8282,
+            "TP": 144,
+            "TN": 88,
+            "FP": 5,
+            "FN": 5,
+            "TPR": 96.64,
+            "TNR": 94.62,
+            "FNR": 3.36,
+            "FPR": 5.38,
+            "PPV": 96.64
+          },
+          "sens_ge_90": {
+            "thr": 0.8397,
+            "TP": 138,
+            "TN": 89,
+            "FP": 4,
+            "FN": 11,
+            "TPR": 92.62,
+            "TNR": 95.7,
+            "FNR": 7.38,
+            "FPR": 4.3,
+            "PPV": 97.18
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 58,
+            "s025": 0.0862,
+            "s050": 0.1379
+          },
+          "orta": {
+            "n_lesions": 81,
+            "s025": 0.0864,
+            "s050": 0.0988
+          },
+          "buyuk": {
+            "n_lesions": 10,
+            "s025": 0.0,
+            "s050": 0.0
+          }
+        }
+      },
+      "v71_fusion": {
+        "rank_metric": 0.8309,
+        "auc_top1": 0.9378,
+        "auc_noisy_or": 0.9769,
+        "s0125": 0.4631,
+        "s025": 0.5101,
+        "s050": 0.5906,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.8398,
+            "TP": 143,
+            "TN": 78,
+            "FP": 15,
+            "FN": 6,
+            "TPR": 95.97,
+            "TNR": 83.87,
+            "FNR": 4.03,
+            "FPR": 16.13,
+            "PPV": 90.51
+          },
+          "sens_ge_90": {
+            "thr": 0.8506,
+            "TP": 137,
+            "TN": 79,
+            "FP": 14,
+            "FN": 12,
+            "TPR": 91.95,
+            "TNR": 84.95,
+            "FNR": 8.05,
+            "FPR": 15.05,
+            "PPV": 90.73
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 58,
+            "s025": 0.4828,
+            "s050": 0.5172
+          },
+          "orta": {
+            "n_lesions": 81,
+            "s025": 0.5556,
+            "s050": 0.6667
+          },
+          "buyuk": {
+            "n_lesions": 10,
+            "s025": 0.3,
+            "s050": 0.3
+          }
+        }
+      },
+      "v71_fusion_platt": {
+        "rank_metric": 0.8478,
+        "auc_top1": 0.9738,
+        "auc_noisy_or": 0.99,
+        "s0125": 0.4228,
+        "s025": 0.4698,
+        "s050": 0.5302,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.9255,
+            "TP": 145,
+            "TN": 87,
+            "FP": 6,
+            "FN": 4,
+            "TPR": 97.32,
+            "TNR": 93.55,
+            "FNR": 2.68,
+            "FPR": 6.45,
+            "PPV": 96.03
+          },
+          "sens_ge_90": {
+            "thr": 0.9407,
+            "TP": 140,
+            "TN": 89,
+            "FP": 4,
+            "FN": 9,
+            "TPR": 93.96,
+            "TNR": 95.7,
+            "FNR": 6.04,
+            "FPR": 4.3,
+            "PPV": 97.22
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 58,
+            "s025": 0.4828,
+            "s050": 0.5
+          },
+          "orta": {
+            "n_lesions": 81,
+            "s025": 0.4815,
+            "s050": 0.5802
+          },
+          "buyuk": {
+            "n_lesions": 10,
+            "s025": 0.3,
+            "s050": 0.3
+          }
+        }
+      }
+    },
+    "delong_vs_stage1": {
+      "v70_fusion": {
+        "top1": {
+          "auc_stage1": 0.8547,
+          "auc_fusion": 0.9431,
+          "delta_auc": 0.0884,
+          "se_delta": 0.0156,
+          "ci95_delong": [
+            0.0579,
+            0.1189
+          ],
+          "z_stat": 5.679,
+          "p_value": 1.3547508313656593e-08
+        },
+        "noisy_or": {
+          "auc_stage1": 0.8851,
+          "auc_fusion": 0.9802,
+          "delta_auc": 0.0951,
+          "se_delta": 0.0177,
+          "ci95_delong": [
+            0.0603,
+            0.1298
+          ],
+          "z_stat": 5.366,
+          "p_value": 8.06267025254886e-08
+        }
+      },
+      "v71_tda_only": {
+        "top1": {
+          "auc_stage1": 0.8547,
+          "auc_fusion": 0.9746,
+          "delta_auc": 0.1199,
+          "se_delta": 0.0265,
+          "ci95_delong": [
+            0.068,
+            0.1719
+          ],
+          "z_stat": 4.522,
+          "p_value": 6.13536415502422e-06
+        },
+        "noisy_or": {
+          "auc_stage1": 0.8851,
+          "auc_fusion": 0.9859,
+          "delta_auc": 0.1007,
+          "se_delta": 0.023,
+          "ci95_delong": [
+            0.0556,
+            0.1458
+          ],
+          "z_stat": 4.379,
+          "p_value": 1.1947692177126653e-05
+        }
+      },
+      "v71_fusion": {
+        "top1": {
+          "auc_stage1": 0.8547,
+          "auc_fusion": 0.9378,
+          "delta_auc": 0.0831,
+          "se_delta": 0.0151,
+          "ci95_delong": [
+            0.0535,
+            0.1128
+          ],
+          "z_stat": 5.5,
+          "p_value": 3.797067208249679e-08
+        },
+        "noisy_or": {
+          "auc_stage1": 0.8851,
+          "auc_fusion": 0.9769,
+          "delta_auc": 0.0918,
+          "se_delta": 0.0172,
+          "ci95_delong": [
+            0.0581,
+            0.1254
+          ],
+          "z_stat": 5.34,
+          "p_value": 9.318610660766751e-08
+        }
+      },
+      "v71_fusion_platt": {
+        "top1": {
+          "auc_stage1": 0.8547,
+          "auc_fusion": 0.9738,
+          "delta_auc": 0.1191,
+          "se_delta": 0.0211,
+          "ci95_delong": [
+            0.0778,
+            0.1605
+          ],
+          "z_stat": 5.648,
+          "p_value": 1.6268610943946202e-08
+        },
+        "noisy_or": {
+          "auc_stage1": 0.8851,
+          "auc_fusion": 0.99,
+          "delta_auc": 0.1049,
+          "se_delta": 0.0202,
+          "ci95_delong": [
+            0.0653,
+            0.1444
+          ],
+          "z_stat": 5.199,
+          "p_value": 1.998336006344727e-07
+        }
+      }
+    },
+    "delong_tda_vs_rad": {}
+  },
+  "node21_test734": {
+    "n_patients": 734,
+    "n_positives": 172,
+    "n_controls": 562,
+    "n_lesions": 229,
+    "arms": {
+      "stage1_only": {
+        "rank_metric": 0.8747,
+        "auc_top1": 0.9407,
+        "auc_noisy_or": 0.9522,
+        "s0125": 0.5895,
+        "s025": 0.6769,
+        "s050": 0.7467,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.1406,
+            "TP": 148,
+            "TN": 490,
+            "FP": 72,
+            "FN": 24,
+            "TPR": 86.05,
+            "TNR": 87.19,
+            "FNR": 13.95,
+            "FPR": 12.81,
+            "PPV": 67.27
+          },
+          "sens_ge_90": {
+            "thr": 0.1222,
+            "TP": 155,
+            "TN": 453,
+            "FP": 109,
+            "FN": 17,
+            "TPR": 90.12,
+            "TNR": 80.6,
+            "FNR": 9.88,
+            "FPR": 19.4,
+            "PPV": 58.71
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 157,
+            "s025": 0.6624,
+            "s050": 0.7325
+          },
+          "orta": {
+            "n_lesions": 63,
+            "s025": 0.7302,
+            "s050": 0.7778
+          },
+          "buyuk": {
+            "n_lesions": 9,
+            "s025": 0.3333,
+            "s050": 0.6667
+          }
+        },
+        "macro_4source": {
+          "n_sources": 4,
+          "weights": "equal (0.25 each)",
+          "auc": 0.9212,
+          "sens": {
+            "0.125": 0.5949,
+            "0.25": 0.6488,
+            "0.5": 0.7426
+          },
+          "rank_metric": 0.8531
+        },
+        "per_source_rank": {
+          "chestxray14": 0.8899,
+          "padchest": 0.8959,
+          "jsrt": 0.6853,
+          "openi": 0.9412
+        }
+      },
+      "v70_fusion": {
+        "rank_metric": 0.9069,
+        "auc_top1": 0.9748,
+        "auc_noisy_or": 0.9922,
+        "s0125": 0.6157,
+        "s025": 0.7031,
+        "s050": 0.7817,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.9003,
+            "TP": 158,
+            "TN": 523,
+            "FP": 39,
+            "FN": 14,
+            "TPR": 91.86,
+            "TNR": 93.06,
+            "FNR": 8.14,
+            "FPR": 6.94,
+            "PPV": 80.2
+          },
+          "sens_ge_90": {
+            "thr": 0.9003,
+            "TP": 158,
+            "TN": 523,
+            "FP": 39,
+            "FN": 14,
+            "TPR": 91.86,
+            "TNR": 93.06,
+            "FNR": 8.14,
+            "FPR": 6.94,
+            "PPV": 80.2
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 157,
+            "s025": 0.6879,
+            "s050": 0.7707
+          },
+          "orta": {
+            "n_lesions": 63,
+            "s025": 0.7619,
+            "s050": 0.7778
+          },
+          "buyuk": {
+            "n_lesions": 9,
+            "s025": 0.5556,
+            "s050": 0.6667
+          }
+        },
+        "macro_4source": {
+          "n_sources": 4,
+          "weights": "equal (0.25 each)",
+          "auc": 0.9679,
+          "sens": {
+            "0.125": 0.6098,
+            "0.25": 0.7184,
+            "0.5": 0.7629
+          },
+          "rank_metric": 0.9055
+        },
+        "per_source_rank": {
+          "chestxray14": 0.9142,
+          "padchest": 0.9216,
+          "jsrt": 0.7911,
+          "openi": 0.9951
+        }
+      },
+      "v71_tda_only": {
+        "rank_metric": 0.7592,
+        "auc_top1": 0.9803,
+        "auc_noisy_or": 0.9913,
+        "s0125": 0.0393,
+        "s025": 0.0961,
+        "s050": 0.1441,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.8015,
+            "TP": 165,
+            "TN": 539,
+            "FP": 23,
+            "FN": 7,
+            "TPR": 95.93,
+            "TNR": 95.91,
+            "FNR": 4.07,
+            "FPR": 4.09,
+            "PPV": 87.77
+          },
+          "sens_ge_90": {
+            "thr": 0.8258,
+            "TP": 155,
+            "TN": 550,
+            "FP": 12,
+            "FN": 17,
+            "TPR": 90.12,
+            "TNR": 97.86,
+            "FNR": 9.88,
+            "FPR": 2.14,
+            "PPV": 92.81
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 157,
+            "s025": 0.1019,
+            "s050": 0.1465
+          },
+          "orta": {
+            "n_lesions": 63,
+            "s025": 0.0952,
+            "s050": 0.1587
+          },
+          "buyuk": {
+            "n_lesions": 9,
+            "s025": 0.0,
+            "s050": 0.0
+          }
+        },
+        "macro_4source": {
+          "n_sources": 4,
+          "weights": "equal (0.25 each)",
+          "auc": 0.978,
+          "sens": {
+            "0.125": 0.0183,
+            "0.25": 0.0704,
+            "0.5": 0.1381
+          },
+          "rank_metric": 0.7511
+        },
+        "per_source_rank": {
+          "chestxray14": 0.7613,
+          "padchest": 0.7555,
+          "jsrt": 0.762,
+          "openi": 0.7255
+        }
+      },
+      "v71_fusion": {
+        "rank_metric": 0.9061,
+        "auc_top1": 0.9738,
+        "auc_noisy_or": 0.9913,
+        "s0125": 0.6114,
+        "s025": 0.7031,
+        "s050": 0.7598,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.853,
+            "TP": 166,
+            "TN": 490,
+            "FP": 72,
+            "FN": 6,
+            "TPR": 96.51,
+            "TNR": 87.19,
+            "FNR": 3.49,
+            "FPR": 12.81,
+            "PPV": 69.75
+          },
+          "sens_ge_90": {
+            "thr": 0.89,
+            "TP": 155,
+            "TN": 515,
+            "FP": 47,
+            "FN": 17,
+            "TPR": 90.12,
+            "TNR": 91.64,
+            "FNR": 9.88,
+            "FPR": 8.36,
+            "PPV": 76.73
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 157,
+            "s025": 0.6815,
+            "s050": 0.7516
+          },
+          "orta": {
+            "n_lesions": 63,
+            "s025": 0.7619,
+            "s050": 0.7937
+          },
+          "buyuk": {
+            "n_lesions": 9,
+            "s025": 0.5556,
+            "s050": 0.6667
+          }
+        },
+        "macro_4source": {
+          "n_sources": 4,
+          "weights": "equal (0.25 each)",
+          "auc": 0.966,
+          "sens": {
+            "0.125": 0.6023,
+            "0.25": 0.7052,
+            "0.5": 0.7612
+          },
+          "rank_metric": 0.9008
+        },
+        "per_source_rank": {
+          "chestxray14": 0.9144,
+          "padchest": 0.92,
+          "jsrt": 0.7748,
+          "openi": 0.994
+        }
+      },
+      "v71_fusion_platt": {
+        "rank_metric": 0.8938,
+        "auc_top1": 0.9836,
+        "auc_noisy_or": 0.9947,
+        "s0125": 0.5633,
+        "s025": 0.6245,
+        "s050": 0.6856,
+        "confusion_top1": {
+          "youden_j": {
+            "thr": 0.9164,
+            "TP": 166,
+            "TN": 524,
+            "FP": 38,
+            "FN": 6,
+            "TPR": 96.51,
+            "TNR": 93.24,
+            "FNR": 3.49,
+            "FPR": 6.76,
+            "PPV": 81.37
+          },
+          "sens_ge_90": {
+            "thr": 0.9512,
+            "TP": 155,
+            "TN": 539,
+            "FP": 23,
+            "FN": 17,
+            "TPR": 90.12,
+            "TNR": 95.91,
+            "FNR": 9.88,
+            "FPR": 4.09,
+            "PPV": 87.08
+          }
+        },
+        "subgroups": {
+          "kucuk": {
+            "n_lesions": 157,
+            "s025": 0.6051,
+            "s050": 0.6815
+          },
+          "orta": {
+            "n_lesions": 63,
+            "s025": 0.6984,
+            "s050": 0.7143
+          },
+          "buyuk": {
+            "n_lesions": 9,
+            "s025": 0.4444,
+            "s050": 0.5556
+          }
+        },
+        "macro_4source": {
+          "n_sources": 4,
+          "weights": "equal (0.25 each)",
+          "auc": 0.9793,
+          "sens": {
+            "0.125": 0.5709,
+            "0.25": 0.6532,
+            "0.5": 0.6959
+          },
+          "rank_metric": 0.8978
+        },
+        "per_source_rank": {
+          "chestxray14": 0.8983,
+          "padchest": 0.9083,
+          "jsrt": 0.788,
+          "openi": 0.9967
+        }
+      }
+    },
+    "delong_vs_stage1": {
+      "v70_fusion": {
+        "top1": {
+          "auc_stage1": 0.9407,
+          "auc_fusion": 0.9748,
+          "delta_auc": 0.0342,
+          "se_delta": 0.0063,
+          "ci95_delong": [
+            0.0219,
+            0.0465
+          ],
+          "z_stat": 5.448,
+          "p_value": 5.0849082827216294e-08
+        },
+        "noisy_or": {
+          "auc_stage1": 0.9522,
+          "auc_fusion": 0.9922,
+          "delta_auc": 0.04,
+          "se_delta": 0.0068,
+          "ci95_delong": [
+            0.0266,
+            0.0534
+          ],
+          "z_stat": 5.863,
+          "p_value": 4.557467994345988e-09
+        }
+      },
+      "v71_tda_only": {
+        "top1": {
+          "auc_stage1": 0.9407,
+          "auc_fusion": 0.9803,
+          "delta_auc": 0.0396,
+          "se_delta": 0.0119,
+          "ci95_delong": [
+            0.0163,
+            0.0629
+          ],
+          "z_stat": 3.327,
+          "p_value": 0.0008771337226927688
+        },
+        "noisy_or": {
+          "auc_stage1": 0.9522,
+          "auc_fusion": 0.9913,
+          "delta_auc": 0.0391,
+          "se_delta": 0.01,
+          "ci95_delong": [
+            0.0195,
+            0.0588
+          ],
+          "z_stat": 3.901,
+          "p_value": 9.575270495698137e-05
+        }
+      },
+      "v71_fusion": {
+        "top1": {
+          "auc_stage1": 0.9407,
+          "auc_fusion": 0.9738,
+          "delta_auc": 0.0331,
+          "se_delta": 0.0065,
+          "ci95_delong": [
+            0.0204,
+            0.0458
+          ],
+          "z_stat": 5.116,
+          "p_value": 3.122713001594701e-07
+        },
+        "noisy_or": {
+          "auc_stage1": 0.9522,
+          "auc_fusion": 0.9913,
+          "delta_auc": 0.0391,
+          "se_delta": 0.0068,
+          "ci95_delong": [
+            0.0258,
+            0.0524
+          ],
+          "z_stat": 5.77,
+          "p_value": 7.91411575521247e-09
+        }
+      },
+      "v71_fusion_platt": {
+        "top1": {
+          "auc_stage1": 0.9407,
+          "auc_fusion": 0.9836,
+          "delta_auc": 0.0429,
+          "se_delta": 0.0083,
+          "ci95_delong": [
+            0.0267,
+            0.0592
+          ],
+          "z_stat": 5.18,
+          "p_value": 2.2198091330190238e-07
+        },
+        "noisy_or": {
+          "auc_stage1": 0.9522,
+          "auc_fusion": 0.9947,
+          "delta_auc": 0.0425,
+          "se_delta": 0.0073,
+          "ci95_delong": [
+            0.0282,
+            0.0568
+          ],
+          "z_stat": 5.825,
+          "p_value": 5.716120438750944e-09
+        }
+      }
+    },
+    "delong_tda_vs_rad": {}
+  }
+}
