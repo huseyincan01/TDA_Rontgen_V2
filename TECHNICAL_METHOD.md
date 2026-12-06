@@ -368,6 +368,13 @@ are reported ([`v6_9r_true_jsrt_external.py`](pipelines/v6_two_stage/v6_9r_true_
 >   proposals) reduced `ECE` from `0.2049 → 0.0010` (NODE21) and `0.3603 → 0.0087` (JSRT). Measured
 >   latency: Stage-1 `297 ms` (single) / `1.3 s` (5-fold ensemble); Stage-2 TDA `~0.8 s/patient`
 >   (3× faster than 92-D radiomics at `~2.4 s/patient`).
+> * **V7.1 Mask-Border Fix & V7.2 Discrete Morse (`v7_1_mask_border_fix_ablation.py`, `v7_2_morse_ablation.py`):**
+>   Setting outside-lung filtration pixels to `255` removed the `(birth=0, pers=220)` mask-edge
+>   artifact with no significant drop (`NODE21 0.9061`, `p = 0.439`; `JSRT Platt 0.8478`, `p = 0.118`).
+>   Appending 36-D Discrete Morse critical-point & center-ridge skeleton features (`1,636D`) doubled
+>   Stage-2-only `S@0.25` (`9.6% → 20.5%`), achieved a new **NODE21 test record (`rank 0.9119`,
+>   `AUC 0.9786`, `Noisy-OR 0.9927`, DeLong vs. Pure PI `p = 0.0095`)**, and lifted **242 Pure JSRT**
+>   to `rank 0.8350` (`S@0.25 52.4%`, Platt `0.8457`).
 
 ---
 ---
@@ -728,3 +735,10 @@ sayıları kullanılır. Ayrıntı ve izolasyon denetimi: `LEAK_AUDIT.md` §9.7�
 >   ölçekleme `ECE` hatasını `0,2049 → 0,0010` (NODE21) ve `0,3603 → 0,0087` (JSRT) düzeyine indirdi.
 >   Ölçülen süre: Aşama-1 `297 ms` (tek model) / `1,3 sn` (5-fold ensemble); Aşama-2 TDA
 >   `~0,8 sn/hasta` (92D radyomik `~2,4 sn/hasta`'dan 3× hızlı).
+> * **V7.1 Maske Sınırı Düzeltmesi ve V7.2 Ayrık Morse (`v7_1_mask_border_fix_ablation.py`, `v7_2_morse_ablation.py`):**
+>   Akciğer dışı filtrasyonun `255` yapılması `(birth=0, pers=220)` kenar artefaktını anlamlı kayıp
+>   olmadan sildi (`NODE21 0,9061`, `p = 0,439`; `JSRT Platt 0,8478`, `p = 0,118`). Yanına 36D Ayrık
+>   Morse kritik nokta ve merkez sırt iskeleti (`1.636D`) eklenmesi yalnız Aşama-2 `S@0,25`'ini 2
+>   katına çıkardı (`%9,6 → %20,5`), **NODE21 testte yeni rekor (`rank 0,9119`, `AUC 0,9786`,
+>   `Noisy-OR 0,9927`, Saf PI'ya göre DeLong `p = 0,0095`)** getirdi ve **242 Saf JSRT**'yi `rank
+>   0,8350`'ye (`S@0,25 %52,4`, Platt `0,8457`) yükseltti.

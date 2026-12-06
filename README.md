@@ -89,6 +89,8 @@ To eliminate Stage-1→Stage-2 in-sample proposal bias while keeping **100% of J
 
 * **Post-hoc Platt calibration:** Reduced candidate-level `ECE` from `0.2049 → 0.0010` (`Brier 0.0931 → 0.0078`) on NODE21 test and `0.3603 → 0.0087` (`Brier 0.2198 → 0.0152`) on 242 JSRT.
 * **Per-patient latency (RTX 4050 + 8-thread CPU):** Stage-1 `297 ms` (single) / `1.3 s` (5-fold ensemble); Stage-2 TDA **`~0.8 s/patient`** (3× faster than 92-D classical radiomics at `~2.4 s/patient`).
+* **V7.1 Mask-border fix (`border=255`) & L2 check (`v7_1_mask_border_fix_ablation.py`, `v7_1b_l2_reg_check.py`):** Setting outside-lung filtration pixels to `255` eliminated the artificial `(birth=0, pers=220)` corner spike with no significant performance drop (`NODE21 rank 0.9061`, `DeLong p = 0.439`; `JSRT Platt rank 0.8478`, `p = 0.118`), confirming gains come from true topology. Adding `VarianceThreshold(1e-6)` + `l2_regularization=1.0` lifted NODE21 to `0.9076` and JSRT to `0.8358`.
+* **V7.2 Discrete Morse Critical Points + Ridge Skeleton (`v7_2_morse_ablation.py`, +36D):** Adding 36 spatial Discrete Morse & center-ridge features (`1,636D`) to `V7.1` Pure PI doubled Stage-2-only localization (`S@0.25: 9.6% → 20.5%`), setting a new **NODE21 test record (`rank_metric 0.9119`, `AUC 0.9786`, `Noisy-OR 0.9927`, `S@0.25 71.2%`; DeLong vs. Pure PI `p = 0.0095`)** and lifting **242 Pure JSRT** to `rank_metric 0.8350` (`S@0.25 52.4%`, Platt `rank 0.8457`).
 
 ---
 
@@ -173,8 +175,9 @@ data/, dataset_node21/      Data directories (excluded from version control)
 * ✅ **Out-of-Fold (OOF) Stage-1 proposals (`V7.0`):** Completed with 5-fold stratified OOF + dynamic 1:1 control resampling (0 JSRT in train/val), lifting 242 Pure JSRT `rank_metric` to `0.8416` (`0.8479` Platt) and NODE21 test to `0.9069` (`AUC 0.9748`).
 * ✅ **Matched-proposal feature attribution (`V7.0`):** Completed on identical `153,186` OOF proposals; pure 1,600-D TDA significantly outperformed 92-D classical radiomics on both 242 JSRT (`p = 0.0019` Stage-2, `p = 0.0213` fusion) and 734 NODE21 (`p = 4.61e-6` Stage-2, `p = 0.0049` fusion).
 * ✅ **Probability calibration & latency audit (`V7.0`):** Post-hoc Platt scaling reduced `ECE` by >97% (`0.2049 → 0.0010` NODE21, `0.3603 → 0.0087` JSRT); measured TDA CPU latency is `~0.8 s/patient`.
-* 🔲 **Domain-shift & 8-bit JPEG resilience:** Introduce uncertainty-gated late fusion (and 8-bit-robust filtrations) so lossy external sites (`V6.9x` VinDr-CXR) do not degrade Stage-1 ranking when topological signal quality drops.
-* 🔲 **Spatially-aware TDA, box refinement & early-exit gating:** Explore center-weighted / multiparameter filtrations (mitigating 1-parameter PH spatial blindness), lightweight box refinement for `S@0.25`, and Stage-1 early-exit gating to skip CPU PH on clear negatives.
+* ✅ **Mask-edge artifact fix (`V7.1`) & Spatially-aware Discrete Morse TDA (`V7.2`):** Fixed outside-lung filtration (`0 → 255`, `p = 0.439`) and added 36-D Discrete Morse critical-point & center-ridge skeleton features, doubling Stage-2-only `S@0.25` (`9.6% → 20.5%`) and reaching a new **NODE21 test record (`rank_metric 0.9119`, `AUC 0.9786`, DeLong vs. Pure PI `p = 0.0095`)**.
+* 🔲 **Domain-shift & 8-bit JPEG resilience:** Introduce uncertainty-gated late fusion (and 8-bit/JPEG domain randomization) so lossy external sites (`V6.9x` VinDr-CXR) do not degrade Stage-1 ranking when topological signal quality drops.
+* 🔲 **Transformer + CNN ensemble, box refinement & early-exit gating:** Pair `ResNet50` with a modern CXR Transformer/Attention detector (`RAD-DINO` / `RT-DETR`) for dynamic boxes + backbone-agnostic TDA validation, and add Stage-1 early-exit gating to skip CPU PH on clear negatives.
 
 ---
 
@@ -273,6 +276,8 @@ Aşama-1 → Aşama-2 eğitim dağılım kaymasını (*in-sample proposal bias*)
 
 * **Post-hoc Platt kalibrasyonu:** Aday düzeyi `ECE` hatasını NODE21 testte `0,2049 → 0,0010` (`Brier 0,0931 → 0,0078`), 242 JSRT'de `0,3603 → 0,0087` (`Brier 0,2198 → 0,0152`) düzeyine indirdi.
 * **Hasta başı çıkarım süresi (RTX 4050 + 8 iş parçacığı CPU):** Aşama-1 `297 ms` (tek model) / `1,3 sn` (5-fold ensemble); Aşama-2 TDA **`~0,8 sn/hasta`** (92D klasik radyomikten `~2,4 sn/hasta` 3× hızlı).
+* **V7.1 Maske sınırı düzeltmesi (`border=255`) ve L2 kontrolü (`v7_1_mask_border_fix_ablation.py`, `v7_1b_l2_reg_check.py`):** Akciğer dışı piksellerin `255` yapılması sol üst `(birth=0, pers=220)` artefaktını istatistiksel kayıp olmadan temizledi (`NODE21 rank 0,9061`, `DeLong p = 0,439`; `JSRT Platt rank 0,8478`, `p = 0,118`). `VarianceThreshold(1e-6)` + `l2_regularization=1.0` NODE21'i `0,9076`, JSRT'yi `0,8358` yaptı.
+* **V7.2 Ayrık Morse Kritik Noktalar + Sırt İskeleti (`v7_2_morse_ablation.py`, +36D):** `V7.1` Saf PI'ya 36 konumsal Ayrık Morse ve merkez sırt iskeleti özelliği (`1.636D`) eklemek, yalnız Aşama-2 lokalizasyonunu (`S@0,25`) 2 katına çıkardı (`%9,6 → %20,5`), **NODE21 testinde yeni rekor (`rank_metric 0,9119`, `AUC 0,9786`, `Noisy-OR 0,9927`, `S@0,25 %71,2`; Saf PI'ya göre DeLong `p = 0,0095`)** kırdı ve **242 Saf JSRT**'yi `rank_metric 0,8350`'ye (`S@0,25 %52,4`, Platt `0,8457`) taşıdı.
 
 ---
 
@@ -357,8 +362,9 @@ data/, dataset_node21/      Veri dizinleri (sürüm kontrolü dışı)
 * ✅ **Out-of-Fold (OOF) 1. Aşama aday üretimi (`V7.0`):** 5-fold stratifike OOF + dinamik 1:1 kontrol örneklemesi (0-JSRT) ile tamamlandı; 242 Saf JSRT `rank_metric` `0,8416`'ya (`0,8479` Platt), NODE21 test `0,9069`'a (`AUC 0,9748`) yükseldi.
 * ✅ **Eşleştirilmiş adaylarda özellik ayrıştırma ablasyonu (`V7.0`):** Birebir aynı `153.186` OOF adayında saf 1.600D TDA, 92D klasik radyomiği hem 242 JSRT'de (`p = 0,0019` Aşama-2, `p = 0,0213` füzyon) hem 734 NODE21'de (`p = 4,61e-6` Aşama-2, `p = 0,0049` füzyon) istatistiksel olarak geçti.
 * ✅ **Olasılık kalibrasyonu ve çıkarım süresi ölçümü (`V7.0`):** Post-hoc Platt ölçekleme `ECE`'yi >%97 düşürdü (`0,2049 → 0,0010` NODE21, `0,3603 → 0,0087` JSRT); TDA CPU süresi `~0,8 sn/hasta` ölçüldü.
-* 🔲 **8-bit JPEG ve domain-shift dayanıklılığı:** Kayıplı dış merkezlerde (`V6.9x` VinDr-CXR) topolojik sinyal zayıfladığında 1. aşama sıralamasını bozmamak için güven-kapılı geç füzyon (*uncertainty-gated fusion*) ve 8-bit dayanıklı filtrasyonlar eklemek.
-* 🔲 **Uzamsal duyarlı TDA, kutu iyileştirme ve erken eleme:** 1-parametreli yoğunluk kalıcı homolojisinin konum körlüğünü azaltan merkez-ağırlıklı / çok-parametreli filtrasyonlar, `S@0,25` için hafif kutu düzeltme ve bariz negatiflerde CPU PH atlayan erken eleme (*early-exit gating*) geliştirmek.
+* ✅ **Maske kenarı düzeltmesi (`V7.1`) ve Uzamsal Duyarlı Ayrık Morse TDA (`V7.2`):** Akciğer dışı filtrasyon düzeltildi (`0 → 255`, `p = 0,439`) ve 36D Ayrık Morse kritik nokta + merkez sırt iskeleti özellikleri eklendi; yalnız Aşama-2 `S@0,25` 2 katına çıktı (`%9,6 → %20,5`) ve **NODE21 testinde yeni rekor (`rank_metric 0,9119`, `AUC 0,9786`, Saf PI'ya göre DeLong `p = 0,0095`)** elde edildi.
+* 🔲 **8-bit JPEG ve domain-shift dayanıklılığı:** Kayıplı dış merkezlerde (`V6.9x` VinDr-CXR) topolojik sinyal zayıfladığında 1. aşama sıralamasını bozmamak için güven-kapılı geç füzyon (*uncertainty-gated fusion*) ve 8-bit/JPEG alan rastgeleleştirme (*domain randomization*) eklemek.
+* 🔲 **Transformer + CNN ensemble, kutu iyileştirme ve erken eleme:** `ResNet50`'yi modern CXR Transformer/Attention dedektörüyle (`RAD-DINO` / `RT-DETR`) birleştirerek dinamik kutu + omurga-bağımsız TDA doğrulaması yapmak ve bariz negatiflerde CPU PH atlayan erken eleme (*early-exit gating*) eklemek.
 
 ---
 
