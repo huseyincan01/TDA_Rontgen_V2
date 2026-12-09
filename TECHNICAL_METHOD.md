@@ -742,3 +742,11 @@ sayıları kullanılır. Ayrıntı ve izolasyon denetimi: `LEAK_AUDIT.md` §9.7�
 >   katına çıkardı (`%9,6 → %20,5`), **NODE21 testte yeni rekor (`rank 0,9119`, `AUC 0,9786`,
 >   `Noisy-OR 0,9927`, Saf PI'ya göre DeLong `p = 0,0095`)** getirdi ve **242 Saf JSRT**'yi `rank
 >   0,8350`'ye (`S@0,25 %52,4`, Platt `0,8457`) yükseltti.
+> * **V7.3 Çoklu-Görünüm Gradyan Filtrasyonu + Topolojik Özetler (`v7_3_multiview_summary_ablation.py`):**
+>   GUDHI `CubicalComplex` T-construction (2B'de `H0` için 8-komşuluk, `H1` için 4-komşuluk) ile
+>   yoğunluk + Gauss gradyan büyüklüğü (`σ = 1,0`, küresel ölçek) çift filtrasyonu ve özet
+>   istatistikleri (`total persistence`, `persistence entropy`, `top-3 ömür`, `n≥5`) sınandı.
+>   `Kol B` (`+48B` özetler) `NODE21` `rank 0,9142` (`S@0,25 0,7205`) ve `JSRT 0,8371` (`S@0,25
+>   0,5302`) elde etti; `Kol C` (`+400B` kompakt `10×10` gradyan PI, `val693` lideri `0,9376`)
+>   **NODE21 Top-1 AUC'yi `0,9814`'e çıkardı (V7.2'ye karşı DeLong `p = 0,0173`)** ve JSRT'de
+>   `0,8356` (`Noisy-OR 0,9789`) ile genellemesini korudu.
