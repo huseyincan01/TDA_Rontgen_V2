@@ -53,15 +53,17 @@ Key architectural decisions and their rationale:
 
 ### In-Domain (NODE21 — `56×56` boxes, official `IoU > 0.20` matching)
 
-**Test split — 734 patients / 229 lesions:**
+**Test split — 734 patients / 229 lesions (final reported configuration: V7.3, Arm C):**
 
-| Metric | Stage 1 Only | **Stage 1 + Stage 2 (Fusion)** |
-| :--- | ---: | ---: |
-| Patient AUC (top-1) | 0.9446 | **0.9661** |
-| `rank_metric` (`0.75·AUC + 0.25·S@0.25`) | 0.8842 | **0.9047** |
-| S@0.125 (sensitivity at 0.125 FP/image) | — | 60.7% |
-| S@0.25 | 70.3% | **72.1%** |
-| S@0.50 | 76.4% | 76.4% |
+| Metric | Value |
+| :--- | ---: |
+| Patient AUC (top-1) | **0.9814** *(Platt: 0.9825)* |
+| `rank_metric` (`0.75·AUC + 0.25·S@0.25`) | **0.9142** |
+| S@0.25 | **72.1%** |
+
+*Earlier sealed reference (V6.9m pure-1600): Patient AUC **0.9661**, `rank_metric` **0.9047**, S@0.125 **60.7%**, S@0.25 **72.1%**, S@0.50 **76.4%**.*
+
+> ⚠️ **Test-split usage ledger / selection-effect note.** The NODE21 test split has been evaluated at least **10 times** during development: V6.4 seal → V6.9 seal → V6.9f → V6.9i → V6.9m seal → V6.9v (6th declared use) → V7.0 → V7.1 → V7.2 → V7.3. Therefore **in-domain NODE21 test numbers are selection-biased** and should not be read as an untouched final test score. The unbiased generalization evidence is **Pure JSRT zero-shot** and **VinDr-CXR** below.
 
 **Validation split — 734 patients / 231 lesions:** Fusion Patient AUC **0.9836**, `rank_metric` **0.9304**, S@0.25 **77.1%**, S@0.50 **79.7%**. Stage-1 candidate recall: **Recall@K20 `0.9827` · Recall@K50 `0.9913`**.
 
@@ -241,15 +243,17 @@ Mimariyi şekillendiren temel tasarım kararları ve gerekçeleri:
 
 ### Kurum İçi (NODE21 — 56×56 kutu, resmî `IoU > 0,20` eşleşmesi)
 
-**Test kümesi — 734 hasta / 229 lezyon:**
+**Test kümesi — 734 hasta / 229 lezyon (nihai raporlanan konfigürasyon: V7.3, Arm C):**
 
-| Ölçüt | Yalnız 1. Aşama | **1. + 2. Aşama (Füzyon)** |
-| :--- | ---: | ---: |
-| Hasta AUC (top-1) | 0,9446 | **0,9661** |
-| `rank_metric` (`0,75·AUC + 0,25·S@0,25`) | 0,8842 | **0,9047** |
-| S@0,125 (0,125 yanlış alarm/röntgen) | — | %60,7 |
-| S@0,25 | %70,3 | **%72,1** |
-| S@0,50 | %76,4 | %76,4 |
+| Ölçüt | Değer |
+| :--- | ---: |
+| Hasta AUC (top-1) | **0,9814** *(Platt: 0,9825)* |
+| `rank_metric` (`0,75·AUC + 0,25·S@0,25`) | **0,9142** |
+| S@0,25 | **%72,1** |
+
+*Önceki mühürlü referans (V6.9m pure-1600): Hasta AUC **0,9661**, `rank_metric` **0,9047**, S@0,125 **%60,7**, S@0,25 **%72,1**, S@0,50 **%76,4**.*
+
+> ⚠️ **Test bölmesi kullanım defteri / seçim etkisi notu.** NODE21 test bölmesi geliştirme sırasında en az **10 kez** değerlendirilmiştir: V6.4 mührü → V6.9 mührü → V6.9f → V6.9i → V6.9m mührü → V6.9v (6. beyan edilen kullanım) → V7.0 → V7.1 → V7.2 → V7.3. Bu nedenle **kurum içi NODE21 test sayıları seçim yanlılığı taşır** ve dokunulmamış nihai test skoru olarak okunmamalıdır. Yanlılıksız genelleme kanıtı aşağıdaki **Saf JSRT sıfır-eğitim** ve **VinDr-CXR** sonuçlarıdır.
 
 **Doğrulama kümesi — 734 hasta / 231 lezyon:** Füzyon Hasta AUC **0,9836**, `rank_metric` **0,9304**, S@0,25 **%77,1**, S@0,50 **%79,7**. 1. aşama aday yakalama: **Recall@K20 `0,9827` · Recall@K50 `0,9913`**.
 
