@@ -635,7 +635,7 @@ def main() -> None:
                 rec = {"epoch": ep, "loss": round(avg_loss, 4), "sec": round(time.time() - t0, 1),
                        "vram_gb": round(vram, 2)}
 
-                if args.smoke or ep in (args.warm, 10, 14, args.epochs):
+                if args.smoke or ep == args.warm or (ep > args.warm and (ep % 2 == 0 or ep == args.epochs)):
                     vp, _, _ = infer_split(model, val_idx, pids_arr, imgs, mean, std, device,
                                            amp_dtype, scales=(1.0,), save_maps=False, tag=f"f{f}_ep{ep}")
                     vm = eval_preds(val_pids, vp, gt_boxes_map)
